@@ -594,6 +594,21 @@
           "name": "Lobpreisleiter"
         }
       }
+    },
+    "get_appointment_tags": {
+      "description": "Get tags from appointment.",
+      "filter": {
+        "calendar_id": 2,
+        "appointment_id": 13,
+        "from": "2023-10-01",
+        "to": "2023-10-02"
+      },
+      "result": {
+        "any_tag": {
+          "id": 2,
+          "name": "Lobpreisleiter"
+        }
+      }
     }
   }
 }

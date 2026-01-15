@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Public Event",
+      "modifiedAt": "2023-05-15T10:30:00Z",
+      "modifiedBy": 12,
+      "count": 15
+    },
+    {
+      "id": 3,
+      "name": "Family Friendly",
+      "modifiedAt": "2023-06-20T14:22:00Z",
+      "modifiedBy": 12,
+      "count": 8
+    }
+  ],
+  "meta": {
+    "count": 2
+  }
+}
