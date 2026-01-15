@@ -12,9 +12,17 @@ class AppointmentRequestBuilder
     use OrderByCondition;
     use Pagination;
 
+    private bool $includeTags = false;
+
     public function __construct(
         private array $calendarIds
     ) {
+    }
+
+    public function includeTags(bool $includeTags = true): AppointmentRequestBuilder
+    {
+        $this->includeTags = $includeTags;
+        return $this;
     }
 
     public function get(): array
@@ -22,6 +30,9 @@ class AppointmentRequestBuilder
         $options = [
             "query" => ["calendar_ids" => $this->calendarIds]
         ];
+        if ($this->includeTags) {
+            $options["query"]["include[]"] = "tags";
+        }
         $this->addWhereConditionsToOption($options);
         $data = $this->collectDataFromPages("/api/calendars/appointments", $options);
         $this->orderRawData($data);

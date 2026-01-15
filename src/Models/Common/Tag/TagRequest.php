@@ -19,6 +19,11 @@ class TagRequest
         return (new TagRequestBuilder("group"))->all();
     }
 
+    public static function allAppointmentTags(): array
+    {
+        return (new TagRequestBuilder("appointment"))->all();
+    }
+
     public static function findPersonTag(int $id): ?Tag
     {
         return (new TagRequestBuilder("person"))->find($id);
@@ -34,6 +39,11 @@ class TagRequest
         return (new TagRequestBuilder("group"))->find($id);
     }
 
+    public static function findAppointmentTag(int $id): ?Tag
+    {
+        return (new TagRequestBuilder("appointment"))->find($id);
+    }
+
     public static function findPersonTagOrFail(int $id): Tag
     {
         return (new TagRequestBuilder("person"))->findOrFail($id);
@@ -47,5 +57,10 @@ class TagRequest
     public static function findGroupTagOrFail(int $id): Tag
     {
         return (new TagRequestBuilder("group"))->findOrFail($id);
+    }
+
+    public static function findAppointmentTagOrFail(int $id): Tag
+    {
+        return (new TagRequestBuilder("appointment"))->findOrFail($id);
     }
 }

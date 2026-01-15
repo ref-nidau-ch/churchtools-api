@@ -6,6 +6,7 @@ use CTApi\Models\AbstractModel;
 use CTApi\Models\Calendars\Calendar\Calendar;
 use CTApi\Models\Common\Domain\Meta;
 use CTApi\Models\Common\File\File;
+use CTApi\Models\Common\Tag\Tag;
 use CTApi\Traits\Model\FillWithData;
 use CTApi\Utils\CTDateTimeService;
 
@@ -36,6 +37,7 @@ class Appointment extends AbstractModel
     protected ?string $repeatUntil = null;
     protected ?string $repeatOption = null;
     protected ?Meta $meta = null;
+    protected ?array $tags = null;
 
     protected function fillArrayType(string $key, array $data): void
     {
@@ -59,6 +61,9 @@ class Appointment extends AbstractModel
                 break;
             case "image":
                 $this->image = File::createModelFromData($data);
+                break;
+            case "tags":
+                $this->tags = Tag::createModelsFromArray($data);
                 break;
             default:
                 $this->fillDefault($key, $data);
@@ -457,5 +462,37 @@ class Appointment extends AbstractModel
     public function setCalculatedEndDate(?string $calculated_endDate): void
     {
         $this->calculated_endDate = $calculated_endDate;
+    }
+
+    public function requestTags(): ?AppointmentTagRequestBuilder
+    {
+        if ($this->id != null) {
+            return new AppointmentTagRequestBuilder($this->getIdAsInteger());
+        }
+        return null;
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getTags(): ?array
+    {
+        if ($this->tags === null) {
+            $builder = $this->requestTags();
+            if ($builder !== null) {
+                $this->setTags($builder->get());
+            }
+        }
+        return $this->tags;
+    }
+
+    /**
+     * @param array $tags
+     * @return Appointment
+     */
+    public function setTags(array $tags): Appointment
+    {
+        $this->tags = $tags;
+        return $this;
     }
 }

@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed - ChurchTools Breaking Change
 
+## [2.2.0]
+
+### Added
+- Appointment tag support
+
 ## [2.1.0]
 
 ### Added
