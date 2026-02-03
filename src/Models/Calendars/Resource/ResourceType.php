@@ -10,7 +10,9 @@ class ResourceType extends AbstractModel
     use FillWithData;
 
     protected ?string $name = null;
+    protected ?string $namePlural = null;
     protected ?string $nameTranslated = null;
+    protected ?string $namePluralTranslated = null;
     protected ?string $sortKey = null;
     protected ?string $campusId = null;
 
@@ -45,6 +47,24 @@ class ResourceType extends AbstractModel
     /**
      * @return string|null
      */
+    public function getNamePlural(): ?string
+    {
+        return $this->namePlural;
+    }
+
+    /**
+     * @param string|null $namePlural
+     * @return ResourceType
+     */
+    public function setNamePlural(?string $namePlural): ResourceType
+    {
+        $this->namePlural = $namePlural;
+        return $this;
+    }
+
+    /**
+     * @return string|null
+     */
     public function getNameTranslated(): ?string
     {
         return $this->nameTranslated;
@@ -57,6 +77,24 @@ class ResourceType extends AbstractModel
     public function setNameTranslated(?string $nameTranslated): ResourceType
     {
         $this->nameTranslated = $nameTranslated;
+        return $this;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getNamePluralTranslated(): ?string
+    {
+        return $this->namePluralTranslated;
+    }
+
+    /**
+     * @param string|null $namePluralTranslated
+     * @return ResourceType
+     */
+    public function setNamePluralTranslated(?string $namePluralTranslated): ResourceType
+    {
+        $this->namePluralTranslated = $namePluralTranslated;
         return $this;
     }
 

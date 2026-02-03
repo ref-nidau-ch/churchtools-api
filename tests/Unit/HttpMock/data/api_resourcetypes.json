@@ -1,0 +1,34 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "Room",
+            "namePlural": "Rooms",
+            "nameTranslated": "Room",
+            "namePluralTranslated": "Rooms",
+            "sortKey": 1,
+            "campusId": null
+        },
+        {
+            "id": 2,
+            "name": "Vehicle",
+            "namePlural": "Vehicles",
+            "nameTranslated": "Vehicle",
+            "namePluralTranslated": "Vehicles",
+            "sortKey": 2,
+            "campusId": 5
+        },
+        {
+            "id": 3,
+            "name": "Equipment",
+            "namePlural": "Equipment",
+            "nameTranslated": "Equipment",
+            "namePluralTranslated": "Equipment",
+            "sortKey": 3,
+            "campusId": null
+        }
+    ],
+    "meta": {
+        "count": 3
+    }
+}
